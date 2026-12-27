@@ -1,6 +1,6 @@
 # Security boundaries
 
-The local Android build uses a single device profile and an app-private Room database. Android backup is disabled in the manifest. Local database encryption and biometric access are open questions. The local profile ID is a storage key only.
+The local Android build uses a single device profile and an app-private Room database. The manifest disables Android backup. On Android 12 and later, the [data extraction rules](../android/app/src/main/res/xml/data_extraction_rules.xml) also exclude databases from cloud backup and device transfer. Local database encryption and biometric access are open questions. The local profile ID is a storage key only.
 
 ## Planned authenticated release
 
