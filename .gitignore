@@ -1,0 +1,32 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+google-services.json
+*.jks
+*.keystore
+*.pem
+
+# IDE and build outputs
+.DS_Store
+.idea/
+*.iml
+.gradle/
+.kotlin/
+local.properties
+build/
+node_modules/
+.wrangler/
+dist/
+coverage/
+
+# Infrastructure and local data
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+*.db
+*.db-*
+*.sqlite*

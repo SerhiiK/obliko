@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Obliko</string>
+    <string name="accounts">Accounts</string>
+    <string name="empty_accounts">Add your first account to start tracking expenses.</string>
+    <string name="add_account">Add account</string>
+    <string name="add_expense">Add expense</string>
+    <string name="account_name">Account name</string>
+    <string name="category">Category</string>
+    <string name="opening">Opening balance (UAH)</string>
+    <string name="amount">Amount (UAH)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="save_failed">Could not save. Try again.</string>
+</resources>
