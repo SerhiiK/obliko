@@ -51,6 +51,30 @@ class LedgerTest {
     }
 
     @Test
+    fun exactCategoryMatchesAreReusedAndZeroExpensesAreRejected() = runBlocking {
+        val database = openDatabase()
+        try {
+            val ledger = database.ledger()
+            val today = LocalDate.of(2026, 12, 27)
+            ledger.createAccount("owner", "Cash", 0)
+            val account = ledger.balances("owner").first().single()
+            ledger.recordExpense("owner", account.id, "Fuel", 100, today)
+            ledger.recordExpense("owner", account.id, " Fuel ", 25, today)
+            val invalid = runCatching {
+                ledger.recordExpense("owner", account.id, "Coffee", 0, today)
+            }
+            check(invalid.exceptionOrNull() is IllegalArgumentException)
+            assertEquals(-125L, ledger.balances("owner").first().single().balanceMinor)
+            database.openHelper.readableDatabase.query("SELECT COUNT(*) FROM categories").use {
+                check(it.moveToFirst())
+                assertEquals(1, it.getInt(0))
+            }
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun parsesDecimalAmountsWithoutRounding() {
         assertEquals(1234L, parseKopecks("12,34"))
         assertEquals(10L, parseKopecks("0.1"))
