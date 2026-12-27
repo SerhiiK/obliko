@@ -4,6 +4,15 @@
     <string name="empty_accounts">Add your first account to start tracking expenses.</string>
     <string name="add_account">Add account</string>
     <string name="add_expense">Add expense</string>
+    <string name="edit_expense">Edit expense</string>
+    <string name="expenses">Expenses</string>
+    <string name="all_accounts">All accounts</string>
+    <string name="all_categories">All categories</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="empty_month">No expenses recorded this month.</string>
+    <string name="empty_filter">No expenses match these filters.</string>
+    <string name="date_account">%1$s · %2$s</string>
     <string name="account_name">Account name</string>
     <string name="category">Category</string>
     <string name="opening">Opening balance (UAH)</string>

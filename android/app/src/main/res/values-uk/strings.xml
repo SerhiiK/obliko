@@ -4,6 +4,15 @@
     <string name="empty_accounts">Додайте перший рахунок, щоб записувати витрати.</string>
     <string name="add_account">Додати рахунок</string>
     <string name="add_expense">Додати витрату</string>
+    <string name="edit_expense">Редагувати витрату</string>
+    <string name="expenses">Витрати</string>
+    <string name="all_accounts">Усі рахунки</string>
+    <string name="all_categories">Усі категорії</string>
+    <string name="previous_month">Попередній місяць</string>
+    <string name="next_month">Наступний місяць</string>
+    <string name="empty_month">За цей місяць ще немає витрат.</string>
+    <string name="empty_filter">За цими фільтрами витрат немає.</string>
+    <string name="date_account">%1$s · %2$s</string>
     <string name="account_name">Назва рахунку</string>
     <string name="category">Категорія</string>
     <string name="opening">Початковий баланс (грн)</string>
