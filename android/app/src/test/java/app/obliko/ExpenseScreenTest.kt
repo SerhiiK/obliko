@@ -12,9 +12,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "en-rUS-w411dp-h891dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35, 37], qualifiers = "en-rUS-w411dp-h891dp")
 class ExpenseScreenTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
