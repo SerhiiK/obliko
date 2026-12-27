@@ -310,10 +310,10 @@ These questions need a product decision or an architecture specification. The ag
 ## 12. Follow-up Specifications
 
 1. [`DATA_MODEL.md`](DATA_MODEL.md) covers entities, invariants, fields, SQL structure, indexes, and migrations.
-2. `ARCHITECTURE.md` will cover components, environments, API boundaries, and trust boundaries.
-3. `SYNCHRONIZATION.md` will cover the sync API, outbox, versions, idempotency, change log, cursors, and conflicts.
-4. `SECURITY.md` will cover authentication, authorization, the threat model, secrets, and local privacy.
-5. `OBSERVABILITY.md`, `BACKUP.md`, `ROADMAP.md`, and [`AGENTS.md`](../AGENTS.md) cover operations, delivery, and repository instructions.
-6. `api/openapi.yaml`, architecture decision records, and feature specifications will be prepared before implementation.
+2. [Architecture](ARCHITECTURE.md) covers components, environments, and service boundaries.
+3. [Synchronization](SYNCHRONIZATION.md) proposes outbox, versioning, idempotency, change log, cursor, and conflict behavior.
+4. [Security](SECURITY.md) covers authentication, authorization, secrets, and local privacy.
+5. [Observability](OBSERVABILITY.md), [backup](BACKUP.md), [roadmap](ROADMAP.md), and [repository instructions](../AGENTS.md) cover operations and delivery.
+6. [OpenAPI](../api/openapi.yaml) covers implemented endpoints. Extend the contract and document decisions and feature requirements as each capability is designed.
 
 The PRD defines product goals and behavior. The data model and sync specification define the schema and protocol. If implementation requires a change to agreed product behavior, first update the relevant specification and record the decision.

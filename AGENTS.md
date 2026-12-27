@@ -9,4 +9,5 @@
 - Store money in integer kopecks. Scope queries to the record owner and account for deletion state. On the server, derive the owner from the verified token.
 - Keep secrets out of Git. Exclude tokens, email addresses, amounts, notes, financial records, and request bodies from telemetry.
 - Version Room and D1 migrations. Add automated coverage for financial calculations, relationship integrity, user isolation, and sync retries when a change affects those behaviors.
+- For Android changes, run `./gradlew testDebugUnitTest assembleDebug lintDebug` in `android/` and review exported Room schemas. For Worker changes, run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build` in `backend/`. The build is a local dry run.
 - Before completing a change, check it against the acceptance criteria, run relevant checks, and record what you verified.

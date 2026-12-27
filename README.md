@@ -1,11 +1,40 @@
 # Obliko
 
-Obliko is a personal income and expense tracker. The first release is a native Android app with offline tracking and cloud sync. The target domain is `obliko.app`.
+Obliko is a personal income and expense tracker for Android. The first local build lets you open accounts and record expenses in UAH offline. The target domain is `obliko.app`.
+
+## Run Android
+
+Open [android/](android/) in Android Studio with JDK 17 and Android SDK 36. Run the `app` configuration on an emulator or device with API 26 or later. To build and test from the command line, configure the Android SDK path and run these commands from the repository root.
+
+```sh
+cd android
+./gradlew testDebugUnitTest assembleDebug lintDebug
+```
+
+Add an account with an opening balance of 1,000 UAH. Select **Add expense**, enter **Fuel** and **250.01**, then save. Reopen the app and check for a balance of 749.99 UAH. The app accepts a comma or a decimal point and reuses a category when its trimmed name matches exactly.
+
+This build uses a single local profile. The first schema covers accounts, categories, and expenses. Income, transaction history, edits, deletion, and cloud sync are upcoming [milestones](docs/ROADMAP.md). The Android app runs independently of the API.
+
+## Run the local API
+
+Use Node.js 24 and npm. From the repository root, run the following commands.
+
+```sh
+cd backend
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run dev
+```
+
+The build runs Wrangler in dry-run mode. The dev server serves [GET /health](api/openapi.yaml) at `http://localhost:8787/health` and returns `{"status":"ok"}`. The local Worker has no cloud resource bindings.
 
 ## Documentation
 
 - [PRD 0.2](docs/PRD.md) covers the agreed MVP scope, requirements, and acceptance criteria.
 - [Data model](docs/DATA_MODEL.md) describes the proposed entities, rules, and constraints for Room and D1.
+- [Architecture](docs/ARCHITECTURE.md), [synchronization](docs/SYNCHRONIZATION.md), and [security](docs/SECURITY.md) describe the planned cloud integration.
+- [Infrastructure](infrastructure/README.md), [observability](docs/OBSERVABILITY.md), and [backup and restore](docs/BACKUP.md) cover operational responsibilities.
+- [Web](web/README.md) outlines the client planned after the Android release.
 - [Repository instructions](AGENTS.md) describe how to work on Obliko.
-
-The project is in the specification phase. The first Android workflow is to create an account and a category, record an expense offline, and see the updated balance after restarting the app.

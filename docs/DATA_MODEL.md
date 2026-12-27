@@ -4,6 +4,12 @@
 
 This model covers accounts, categories, subcategories, and transactions in Room and D1. The first workflow uses the local database. The columns and tables needed for data exchange between devices will be specified before sync implementation.
 
+## Local schema v1
+
+The [Room implementation](../android/app/src/main/java/app/obliko/Ledger.kt) is an initial subset of this design. Local column names use Kotlin camel case. All v1 transactions are expenses. The form creates a category on first use, records the device date, and accepts a nonnegative opening balance. Recording an expense can take the balance below zero. These are provisional choices for the local workflow.
+
+When introducing income, migrate v1 transactions as `EXPENSE`. Add account metadata, subcategories, timestamps, versioning, and tombstones through tested migrations. Verify existing balances after each upgrade. The sections below describe the target model.
+
 ## Shared Fields
 
 Domain records have an `id` and a `user_id`. The client can generate the UUID `id` offline. The record key is `(user_id, id)`. Every reference includes `user_id` so the database rejects links to records owned by another user. The backend derives `user_id` from the verified Firebase ID token and uses it for reads and writes.
@@ -19,6 +25,16 @@ During the local phase, Room uses a stable local profile ID. Moving existing dat
 Use SQLite `INTEGER` and Kotlin `Long` for monetary fields. Validate amounts sent as TypeScript/JSON numbers against JavaScript’s safe integer range. Compute totals exactly to the kopeck and check their range before serializing them. The MVP currency is UAH.
 
 ## Entities
+
+```mermaid
+erDiagram
+    accounts ||--o{ transactions : records
+    categories ||--o{ subcategories : contains
+    categories o|--o{ transactions : classifies
+    subcategories o|--o{ transactions : refines
+```
+
+The diagram shows the target relationships across both transaction types. Every expense requires a category. Income categorization is still under review (OQ-02).
 
 ### `accounts`
 
