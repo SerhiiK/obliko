@@ -9,7 +9,9 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import androidx.room.Update
 import java.time.LocalDate
+import java.time.YearMonth
 import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 
@@ -50,6 +52,16 @@ data class Expense(
 
 data class AccountBalance(val id: String, val name: String, val balanceMinor: Long)
 
+data class ExpenseRow(
+    val id: String,
+    val accountId: String,
+    val accountName: String,
+    val categoryId: String,
+    val categoryName: String,
+    val amountMinor: Long,
+    val occurredOn: String,
+)
+
 @Dao
 abstract class LedgerDao {
     @Query(
@@ -64,6 +76,26 @@ abstract class LedgerDao {
     )
     abstract fun balances(userId: String): Flow<List<AccountBalance>>
 
+    @Query(
+        """
+        SELECT t.id, t.accountId, a.name AS accountName, t.categoryId, c.name AS categoryName,
+               t.amountMinor, t.occurredOn
+        FROM transactions AS t
+        JOIN accounts AS a ON a.userId = t.userId AND a.id = t.accountId
+        JOIN categories AS c ON c.userId = t.userId AND c.id = t.categoryId
+        WHERE t.userId = :userId AND t.occurredOn >= :start AND t.occurredOn < :endExclusive
+        ORDER BY t.occurredOn DESC, t.id DESC
+        """
+    )
+    protected abstract fun expensesBetween(
+        userId: String,
+        start: String,
+        endExclusive: String,
+    ): Flow<List<ExpenseRow>>
+
+    fun expenses(userId: String, month: YearMonth): Flow<List<ExpenseRow>> =
+        expensesBetween(userId, month.atDay(1).toString(), month.plusMonths(1).atDay(1).toString())
+
     @Insert
     protected abstract suspend fun insertAccount(account: Account)
 
@@ -72,6 +104,9 @@ abstract class LedgerDao {
 
     @Insert
     protected abstract suspend fun insertExpense(expense: Expense)
+
+    @Update
+    protected abstract suspend fun updateExpense(expense: Expense): Int
 
     @Query("SELECT id FROM categories WHERE userId = :userId AND name = :name LIMIT 1")
     protected abstract suspend fun categoryId(userId: String, name: String): String?
@@ -88,13 +123,19 @@ abstract class LedgerDao {
         categoryName: String,
         amountMinor: Long,
         date: LocalDate,
+        expenseId: String? = null,
     ) {
         val name = categoryName.trim()
         require(name.isNotEmpty() && amountMinor > 0)
         val categoryId = categoryId(userId, name) ?: Category(userId, name).also {
             insertCategory(it)
         }.id
-        insertExpense(Expense(userId, accountId, categoryId, amountMinor, date.toString()))
+        val expense = Expense(userId, accountId, categoryId, amountMinor, date.toString(), expenseId ?: newId())
+        if (expenseId == null) {
+            insertExpense(expense)
+        } else {
+            check(updateExpense(expense) == 1) { "Expense unavailable" }
+        }
     }
 }
 

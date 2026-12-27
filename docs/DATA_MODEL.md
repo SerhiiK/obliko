@@ -8,6 +8,8 @@ This model covers accounts, categories, subcategories, and transactions in Room 
 
 The [Room implementation](../android/app/src/main/java/app/obliko/Ledger.kt) is an initial subset of this design. Local column names use Kotlin camel case. All v1 transactions are expenses. The form creates a category on first use, records the device date, and accepts a nonnegative opening balance. Recording an expense can take the balance below zero. These are provisional choices for the local workflow.
 
+History uses the stored calendar date, including the first day of the selected month and excluding the first day of the next month. Within a day, the transaction ID provides a stable sort order. The total sums the filtered expenses in kopecks. An edit preserves the owner and transaction ID. Category creation and the transaction update commit together, including when the user moves an expense between accounts.
+
 When introducing income, migrate v1 transactions as `EXPENSE`. Add account metadata, subcategories, timestamps, versioning, and tombstones through tested migrations. Verify existing balances after each upgrade. The sections below describe the target model.
 
 ## Shared Fields
