@@ -21,11 +21,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: |
-            21
-            17
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew testDebugUnitTest assembleDebug lintDebug
+      - name: Start Android 17 emulator
+        run: |
+          image="system-images;android-37.0;default;x86_64"
+          sdkmanager --install "$image"
+          echo no | avdmanager create avd --name obliko --package "$image" --device pixel_6
+          sudo chown "$(id -u)" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd obliko -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+      - run: ./gradlew testDebugUnitTest assembleDebug assembleDebugAndroidTest lintDebug
       - name: Check committed Room schemas
         run: |
           if [ -n "$(git status --porcelain -- app/schemas)" ]; then
@@ -38,6 +43,17 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify --verbose "$apk"
           "$tools/aapt" dump badging "$apk" | grep -E '^(package:|sdkVersion:|targetSdkVersion:|launchable-activity:)'
+      - name: Test expense entry and editing on Android 17
+        run: |
+          timeout 120 adb wait-for-device
+          timeout 120 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell getprop ro.build.version.release
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 37
+          adb shell input keyevent 82
+          ./gradlew connectedDebugAndroidTest
+      - name: Show emulator diagnostics
+        if: failure()
+        run: tail -80 "$RUNNER_TEMP/emulator.log" || true
       - uses: actions/upload-artifact@v4
         with:
           name: obliko-debug

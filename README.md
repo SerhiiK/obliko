@@ -6,12 +6,14 @@ Obliko is a personal income and expense tracker for Android. The local build let
 
 For a test install, open a successful **Checks** run in GitHub Actions and download the **obliko-debug** artifact. Extract the ZIP and open `app-debug.apk` on Android 8 or later. The artifact is available for 14 days. Each hosted build uses a temporary debug signing key. Android may reject an in-place upgrade from another build. Uninstalling the app erases its local ledger, so use sample data for testing.
 
-Open [android/](android/) in Android Studio with JDK 17 and Android SDK 36. Run the `app` configuration on an emulator or device with API 26 or later. Install JDK 21 alongside JDK 17 for Robolectric tests, including the Android 17 UI scenario. To build and test from the command line, configure the Android SDK path and run these commands from the repository root.
+Open [android/](android/) in Android Studio with JDK 17 and Android SDK 36. Run the `app` configuration on an emulator or device with API 26 or later. To build and test from the command line, configure the Android SDK path and run these commands from the repository root.
 
 ```sh
 cd android
 ./gradlew testDebugUnitTest assembleDebug lintDebug
 ```
+
+Run `./gradlew connectedDebugAndroidTest` from `android/` with a fresh test emulator to exercise account creation and expense editing. CI uses an Android 17 emulator for this check.
 
 Add an account with an opening balance of 1,000 UAH. Select **Add expense**, enter **Fuel** and **250.01**, then save. Reopen the app and check for a balance of 749.99 UAH. The app accepts a comma or a decimal point and reuses a category when its trimmed name matches exactly.
 
