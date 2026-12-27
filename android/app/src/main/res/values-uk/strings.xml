@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Obliko</string>
+    <string name="accounts">Рахунки</string>
+    <string name="empty_accounts">Додайте перший рахунок, щоб записувати витрати.</string>
+    <string name="add_account">Додати рахунок</string>
+    <string name="add_expense">Додати витрату</string>
+    <string name="account_name">Назва рахунку</string>
+    <string name="category">Категорія</string>
+    <string name="opening">Початковий баланс (грн)</string>
+    <string name="amount">Сума (грн)</string>
+    <string name="save">Зберегти</string>
+    <string name="cancel">Скасувати</string>
+    <string name="save_failed">Не вдалося зберегти. Спробуйте ще раз.</string>
+</resources>
